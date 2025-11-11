@@ -1,0 +1,79 @@
+import os
+def inser(dat):
+    matr=[]
+    t=len(dat)
+    for i in range(1):
+        matr.append(t+1)
+        matr.append(input(f"Digite el nombre de la persona "))
+        matr.append(input(f"Digite el apellido de la persona "))
+        matr.append(int(input(f"Digite la edad de la persona  ")))
+    dat.append(matr)
+def Bus(dat,va):
+    ap1=0
+    ap2=len(dat)
+    apm=int((ap1+ap2)/2)
+    while ap1 < ap2:
+        apm=int((ap1+ap2)/2)
+        if dat[apm][0] == va:
+            return apm
+        if dat[apm][0] > va:
+            ap2=apm
+            apm=int((ap1+ap2)/2)
+        if dat[apm][0] < va:
+            ap1=apm+1
+            apm=int((ap1+ap2)/2)
+    return -1
+def act(dat,va):
+    dat[va][1]=input("Digite el nombre la persona ")
+    dat[va][2]=input("Digite el apellido de la persona ")
+    dat[va][3]=int(input("Digite la edad de la persona "))
+def eli(dat,va) :
+    del dat[va]
+def Menu():
+    print("Menu")
+    print("1.Crear")
+    print("2.Consultar")
+    print("3.Actualizar")
+    print("4.Eliminar")
+    print("5.Salir")
+mat=[[0,"Gabriel","Torres",25],[1,"Maria","Catalan",23],[2,"Marina","gonzales",41],[3,"Lisa","Lopez",31]]
+opc=0
+pm=0
+while opc !=5:
+    Menu()
+    opc=int(input(""))
+    if opc ==1:
+        inser(mat)
+    elif opc ==2:
+        o=int(input("Desea consultar:\n1.Un valor\n2.Todos los valores"))
+        if o == 1:
+            v=int(input("Digite el id de la persona "))
+            pm=Bus(mat,v)
+            if pm != -1:
+                print(mat[pm])
+                input()
+            else:
+                print("Valor no encontrado ")
+        else:
+            print(mat)
+            input()
+    elif opc ==3:
+        v=int(input("Digite el id de la persona a actualizar "))
+        pm=Bus(mat,v)
+        if pm != -1:
+            act(mat,v)
+        else:
+            print("Valor no encontrado ")
+            input()
+    elif opc ==4:
+        v=int(input("Digite el id de la persona a eliminar del sistema "))
+        pm=Bus(mat,v)
+        if pm != -1:
+            eli(mat,v-1)
+        else :
+            print("Valor no encontrado ")
+    elif opc ==5:
+        print("Gracias por utilizar nuestro sistema ")
+        break
+    os.system("cls")
+input()
